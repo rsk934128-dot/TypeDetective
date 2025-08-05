@@ -10,7 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 import { analyzeFontData, type AnalysisResult } from '@/app/actions';
 import { FileText, Fingerprint, ScanText, ShieldAlert, ShieldCheck, Copy, LoaderCircle } from 'lucide-react';
 
-const initialFontData = ``;
+const initialFontData = `Sample font data for analysis. This is a simple string to demonstrate the app's functionality.`;
 
 export default function TypeDetectiveClient() {
     const [fontData, setFontData] = useState<string>(initialFontData);
