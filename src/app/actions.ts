@@ -16,11 +16,10 @@ export async function analyzeFontData(fontData: string): Promise<{ success: true
     }
 
     try {
-        const [stringExtraction, fontModification, textContext] = await Promise.all([
-            extractStrings({ fontTable: fontData }),
-            fontModificationDetection({ fontTable: fontData }),
-            analyzeTextContext({ fontTableData: fontData }),
-        ]);
+        // Run promises sequentially to avoid overwhelming the backend
+        const stringExtraction = await extractStrings({ fontTable: fontData });
+        const fontModification = await fontModificationDetection({ fontTable: fontData });
+        const textContext = await analyzeTextContext({ fontTableData: fontData });
 
         return {
             success: true,
