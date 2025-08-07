@@ -1,5 +1,6 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps, getApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
 import { getAnalytics, isSupported } from "firebase/analytics";
 import type { FirebaseApp } from "firebase/app";
 import type { Analytics } from "firebase/analytics";
@@ -17,11 +18,10 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-let app: FirebaseApp;
+const app: FirebaseApp = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 let analytics: Analytics | undefined;
 
 if (typeof window !== 'undefined') {
-    app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
     isSupported().then((supported) => {
         if (supported) {
             analytics = getAnalytics(app);
@@ -29,5 +29,6 @@ if (typeof window !== 'undefined') {
     });
 }
 
+const auth = getAuth(app);
 
-export { app, analytics };
+export { app, auth, analytics };

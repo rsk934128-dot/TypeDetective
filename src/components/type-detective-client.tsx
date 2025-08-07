@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -8,7 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { analyzeFontData, type AnalysisResult } from '@/app/actions';
-import { FileText, Fingerprint, ScanText, ShieldAlert, ShieldCheck, Copy, LoaderCircle } from 'lucide-react';
+import { FileText, Fingerprint, ScanText, ShieldAlert, ShieldCheck, Copy, LoaderCircle, User } from 'lucide-react';
 
 const initialFontData = `Sample font data for analysis. This is a simple string to demonstrate the app's functionality.`;
 
@@ -43,11 +44,20 @@ export default function TypeDetectiveClient() {
 
     return (
         <div className="flex flex-col gap-8">
-            <header className="text-center">
-                <h1 className="text-5xl font-bold font-headline text-primary">TypeDetective</h1>
-                <p className="text-muted-foreground mt-2">
-                    Your AI-powered font forensics expert.
-                </p>
+            <header className="flex justify-between items-center text-center">
+                <div />
+                <div>
+                    <h1 className="text-5xl font-bold font-headline text-primary">TypeDetective</h1>
+                    <p className="text-muted-foreground mt-2">
+                        Your AI-powered font forensics expert.
+                    </p>
+                </div>
+                <Link href="/login" passHref>
+                    <Button variant="ghost">
+                        <User className="mr-2" />
+                        Login
+                    </Button>
+                </Link>
             </header>
 
             <Card className="bg-card/50">
