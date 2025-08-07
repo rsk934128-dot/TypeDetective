@@ -9,13 +9,14 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 
 export default function LoginPage() {
     const router = useRouter();
     const { toast } = useToast();
 
-    const [state, formAction] = useFormState(async (prevState: any, formData: FormData) => {
+    const [state, formAction] = useActionState(async (prevState: any, formData: FormData) => {
         const result = await login(formData);
         if (result.success) {
             toast({ title: "Login Successful" });
