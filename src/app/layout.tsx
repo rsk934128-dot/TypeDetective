@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import FirebaseInitializer from '@/components/firebase-initializer';
 
 export const metadata: Metadata = {
   title: 'TypeDetective',
@@ -21,6 +22,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
+        <FirebaseInitializer />
         {children}
         <Toaster />
       </body>
