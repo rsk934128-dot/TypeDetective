@@ -1,5 +1,7 @@
 # TypeDetective 🔍
 
+![TypeDetective Banner](https://picsum.photos/seed/typedetective-banner/1200/400)
+
 **Your AI-powered font forensics expert.**
 
 TypeDetective is a web application designed to analyze raw font data to detect modifications, extract readable text, and determine the context of the document it likely came from. It uses AI to provide deep insights into font files, helping users identify potential tampering or inconsistencies.
