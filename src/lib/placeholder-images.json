@@ -1,0 +1,9 @@
+{
+  "landingHero": {
+    "src": "https://picsum.photos/seed/font-hero/600/400",
+    "width": 600,
+    "height": 400,
+    "alt": "Abstract typography",
+    "hint": "abstract typography"
+  }
+}

@@ -44,26 +44,19 @@ export default function TypeDetectiveClient() {
 
     return (
         <div className="flex flex-col gap-8">
-            <header className="flex justify-between items-center text-center">
-                <div />
-                <div>
-                    <h1 className="text-5xl font-bold font-headline text-primary">TypeDetective</h1>
-                    <p className="text-muted-foreground mt-2">
-                        Your AI-powered font forensics expert.
+             <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <div className="space-y-2">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Start Your Investigation</h2>
+                    <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl/relaxed">
+                        Paste the raw font table data below to begin your analysis. The AI will dissect the data and reveal its secrets.
                     </p>
                 </div>
-                <Link href="/login" passHref>
-                    <Button variant="ghost">
-                        <User className="mr-2" />
-                        Login
-                    </Button>
-                </Link>
-            </header>
+            </div>
 
-            <Card className="bg-card/50">
+            <Card className="bg-card/50 max-w-4xl mx-auto w-full">
                 <CardHeader>
                     <CardTitle>Font Data Input</CardTitle>
-                    <CardDescription>Paste the raw font table data below to begin your investigation.</CardDescription>
+                    <CardDescription>Our AI needs the raw data from a font table to perform its forensic analysis.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Textarea
@@ -89,7 +82,7 @@ export default function TypeDetectiveClient() {
             </Card>
 
             {isLoading && (
-                <div className="space-y-4">
+                <div className="space-y-4 max-w-4xl mx-auto w-full">
                     <Skeleton className="h-24 w-full" />
                     <Skeleton className="h-24 w-full" />
                     <Skeleton className="h-24 w-full" />
@@ -97,7 +90,7 @@ export default function TypeDetectiveClient() {
             )}
 
             {analysisResult && (
-                <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
+                <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3 max-w-4xl mx-auto w-full">
                     <Card>
                         <CardHeader className="flex flex-row items-center gap-4">
                              <FileText className="w-8 h-8 text-accent" />
@@ -121,7 +114,7 @@ export default function TypeDetectiveClient() {
                             {analysisResult.fontModification.isModified ? (
                                <ShieldAlert className="w-8 h-8 text-destructive" />
                             ) : (
-                                <ShieldCheck className="w-8 h-8 text-green-500" />
+                                <ShieldCheck className="w-8 h-8 text-success" />
                             )}
                              <div>
                                 <CardTitle>Modification Detection</CardTitle>
@@ -129,7 +122,7 @@ export default function TypeDetectiveClient() {
                              </div>
                         </CardHeader>
                         <CardContent>
-                             <p className={`text-lg font-semibold ${analysisResult.fontModification.isModified ? 'text-destructive' : 'text-green-500'}`}>
+                             <p className={`text-lg font-semibold ${analysisResult.fontModification.isModified ? 'text-destructive' : 'text-success'}`}>
                                 {analysisResult.fontModification.isModified ? "Font Modified" : "Original Font"}
                             </p>
                             <p className="text-sm text-muted-foreground mt-1">{analysisResult.fontModification.reason}</p>
